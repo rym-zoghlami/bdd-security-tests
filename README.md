@@ -29,7 +29,7 @@ Scenario: Admin action with a forged token is refused
 | Injection | A03 | SQL injection at login · XSS and SQL payloads in messages are stored as plain data and the inbox still works | ✅ 4 pass |
 | **Open findings** (`@known-issue`) | A01 · A05 | see below | ❌ 7 fail, as expected |
 
-**Last run: 20 scenarios / 73 steps passing · 7 open security findings.**
+**Last run: 21 scenarios / 79 steps passing · 7 open security findings.**
 
 ## Security findings on the demo site
 
