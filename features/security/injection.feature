@@ -24,3 +24,4 @@ Feature: Injection
       | field       | payload                                                  |
       | subject     | <script>alert('xss')</script>                            |
       | description | Robert'); DROP TABLE messages;-- automated payload test  |
+      | subject     | <img src=x onerror=alert(1)>                             |
