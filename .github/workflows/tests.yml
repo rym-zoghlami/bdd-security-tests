@@ -1,0 +1,47 @@
+name: BDD & security tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  bdd:
+    name: Functional + security (must pass)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdd-report
+          path: reports/
+
+  security-audit:
+    name: Open security findings (@known-issue)
+    runs-on: ubuntu-latest
+    # These scenarios describe the secure behaviour and fail until the findings are fixed.
+    # They are reported, not blocking. When one starts passing, remove its @known-issue tag.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run test:audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-audit-report
+          path: reports/audit.html

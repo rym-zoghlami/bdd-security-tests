@@ -1,0 +1,13 @@
+{
+  "name": "bdd-security-tests",
+  "private": true,
+  "description": "BDD (Cucumber/Gherkin) functional and OWASP-oriented security tests for a public hotel demo API",
+  "scripts": {
+    "test": "cucumber-js --profile default",
+    "test:audit": "cucumber-js --profile audit",
+    "test:all": "cucumber-js --profile all"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.1"
+  }
+}
