@@ -26,7 +26,7 @@ Scenario: Admin action with a forged token is refused
 | Guest contacts the hotel | – | valid message · boundary values on 5 fields (Scenario Outline) · empty message | ✅ 7 pass |
 | Access control on admin data | A01 | admin actions without a session / with a forged token are refused · admin reads a message | ✅ 5 pass |
 | Admin authentication | A07 | valid login + token check · 3 wrong-credential cases | ✅ 4 pass |
-| Injection | A03 | SQL injection at login · XSS and SQL payloads in messages are stored as plain data and the inbox still works | ✅ 4 pass |
+| Injection | A03 | SQL injection at login · XSS and SQL payloads in messages are stored as plain data and the inbox still works | ✅ 5 pass |
 | **Open findings** (`@known-issue`) | A01 · A05 | see below | ❌ 7 fail, as expected |
 
 **Last run: 21 scenarios / 79 steps passing · 7 open security findings.**
